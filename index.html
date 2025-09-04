@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Staff Model Secondary School - BUK</title>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root {
+    --bg:#f6f9ff; --surface:#ffffff; --card:#ffffff; --text:#0f1724;
+    --accent:#335dff; --accent-2:#0ea57e;
+    --radius:12px; --shadow:0 6px 18px rgba(15,23,40,.08);
+  }
+
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background: var(--bg);
+    color:var(--text);
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    min-height:100vh;
+    line-height:1.6;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    color:white;
+    padding:25px 15px;
+    text-align:center;
+    box-shadow: var(--shadow);
+    position:sticky;
+    top:0;
+    z-index:100;
+  }
+  header h1 {
+    font-size:2rem;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  header h2 {
+    font-size:1rem;
+    font-weight:500;
+    font-style:italic;
+    color:#f0f8ff;
+  }
+
+  /* ---------- Main ---------- */
+  main {
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+  }
+
+  .profile {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid #e2e8f0;
+    box-shadow:var(--shadow);
+    width:100%;
+    max-width:1100px;
+    gap:20px;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .profile:hover {
+    transform:scale(1.01);
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+  }
+
+  .address {
+    font-size:15px;
+    line-height:1.5;
+    flex:1;
+  }
+
+  /* Navigation */
+  .menu nav {
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .menu a {
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:600;
+    transition:all .3s;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:15px;
+    padding:8px 12px;
+    border-radius:8px;
+  }
+  .menu a:hover {
+    color:var(--accent-2);
+    background:#f0f4ff;
+    transform:translateY(-2px);
+  }
+
+  .profile img {
+    width:75px;
+    height:auto;
+    border-radius:var(--radius);
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    transition: transform .3s ease;
+  }
+  .profile img:hover {
+    transform:scale(1.08);
+  }
+
+  /* ---------- Slideshow ---------- */
+  .slideshow {
+    position:relative;
+    max-width:1100px;
+    width:100%;
+    height:400px;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .slideshow img {
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+  }
+  .slideshow img.active {
+    opacity:1;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+    letter-spacing:.5px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 768px) {
+    header h1 { font-size:1.6rem; }
+    header h2 { font-size:0.95rem; }
+
+    .profile {
+      flex-direction:column;
+      text-align:center;
+      gap:15px;
+    }
+    .menu nav {
+      flex-direction:column;
+      gap:12px;
+    }
+    .profile img {
+      width:65px;
+    }
+    .slideshow { height:250px; }
+  }
+
+  @media (max-width: 480px) {
+    header h1 { font-size:1.3rem; }
+    header h2 { font-size:0.85rem; }
+    .address { font-size:13px; }
+    .menu a { font-size:13px; padding:6px 10px; }
+    .slideshow { height:200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>STAFF MODEL SECONDARY SCHOOL</h1>
+  <h2>Bayero University, Kano</h2>
+</header>
+
+<!-- MAIN -->
+<main>
+  <section class="profile">
+    <div class="address">
+      <strong>Bayero University</strong><br>
+      Kano, Nigeria<br>
+      P.M.B. 3011
+    </div>
+
+    <!-- MENU -->
+    <div class="menu">
+      <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        <a href="ContactUs.html"><i class="fas fa-envelope"></i> Contact</a>
+      </nav>
+    </div>
+
+    <!-- Logo -->
+    <img src="logo.png" alt="School Logo">
+  </section>
+
+  <!-- Slideshow -->
+  <div class="slideshow">
+    <img src="bg1.png" class="active" alt="Slide 1">
+    <img src="bg2.png" alt="Slide 2">
+    <img src="bg3.png" alt="Slide 3">
+    <img src="bg4.png" alt="Slide 4">
+    <img src="bg5.png" alt="Slide 5">
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2025 Staff Model Secondary School, Bayero University Kano. All Rights Reserved.
+</footer>
+
+<script>
+  // Simple slideshow logic
+  let slides = document.querySelectorAll(".slideshow img");
+  let current = 0;
+
+  setInterval(() => {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+  }, 5000); // 5 seconds
+</script>
+
+</body>
+</html>
